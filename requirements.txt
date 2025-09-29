@@ -1,0 +1,17 @@
+# Core
+pyodbc
+
+# API
+fastapi
+uvicorn[standard]
+
+# Touch Panel UI
+PyQt6
+PyQt6-WebEngine
+
+# Reporting
+reportlab
+pandas
+
+# Integrations
+Office365-REST-Python-Client

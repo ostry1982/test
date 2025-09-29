@@ -1,0 +1,12 @@
+{
+  "tolerances": {
+    "sleeve_mm": 0.30,
+    "seam_mm": 1.80
+  },
+  "limits": {
+    "al_joins": 3
+  },
+  "printer_profile": "default",
+  "language": "pl",
+  "pin": "1234"
+}

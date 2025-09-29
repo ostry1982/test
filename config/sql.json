@@ -1,0 +1,7 @@
+{
+  "driver": "ODBC Driver 18 for SQL Server",
+  "server": "YOUR_SERVER_NAME",
+  "database": "YOUR_DATABASE_NAME",
+  "uid": "YOUR_USERNAME",
+  "pwd": "YOUR_PASSWORD"
+}

@@ -1,0 +1,12 @@
+{
+  "app_title": "Operator Panel",
+  "machine_selection": "Select Machine",
+  "data_tab": "Data/Controls",
+  "preview_tab": "Preview/Alarms",
+  "report_tab": "Report/Label",
+  "source_rolls_tab": "Source/Final Rolls",
+  "get_data_button": "Get Data",
+  "print_save_button": "Print + Save",
+  "settings_button": "Settings",
+  "pin_prompt": "Enter PIN"
+}

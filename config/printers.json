@@ -1,0 +1,17 @@
+{
+  "default": {
+    "name": "Zebra ZT4xx",
+    "type": "tcp",
+    "address": "192.168.1.100",
+    "port": 9100,
+    "dpi": 203,
+    "zpl_template": "^XA...^XZ"
+  },
+  "system_spooler": {
+    "name": "System Printer",
+    "type": "spooler",
+    "address": "ZDesigner ZT410-203dpi ZPL",
+    "dpi": 203,
+    "zpl_template": "^XA...^XZ"
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "SM1": {
+    "table_a": "SM1_A",
+    "table_b": "SM1_B",
+    "aliases_a": {
+      "roll_id": "SM1_KV1000_DM01001_NrRolki_VALUE",
+      "timestamp": "SM1_KV1000_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM1_KV1000_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM1_KV1000_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM1_KV1000_FM00102_NaciagPomiar_VALUE",
+      "tension_set": "SM1_KV1000_FM01652_NaciagZadany_VALUE",
+      "lf_real": "SM1_KV1000_DM01504_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM1_KV1000_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM1_KV1000_DM00500_Alarm1_VALUE",
+      "alarm2": "SM1_KV1000_DM00501_Alarm2_VALUE",
+      "al_join": "SM1_KV1000_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM3": {
+    "table_a": "SM3_A",
+    "table_b": "SM3_B",
+    "aliases_a": {
+      "roll_id": "SM3_KV1000_DM01001_NrRolki_VALUE",
+      "timestamp": "SM3_KV1000_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM3_KV1000_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM3_KV1000_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM3_KV1000_FM00102_NaciagPomiar_VALUE",
+      "tension_set": "SM3_KV1000_FM01652_NaciagZadany_VALUE",
+      "lf_real": "SM3_KV1000_DM01504_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM3_KV1000_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM3_KV1000_DM00500_Alarm1_VALUE",
+      "alarm2": "SM3_KV1000_DM00501_Alarm2_VALUE",
+      "al_join": "SM3_KV1000_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM4": {
+    "table_a": "SM4_A",
+    "table_b": "SM4_B",
+    "aliases_a": {
+      "roll_id": "SM4_KV1000_DM01001_NrRolki_VALUE",
+      "timestamp": "SM4_KV1000_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM4_KV1000_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM4_KV1000_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM4_KV1000_FM00102_NaciagPomiar_VALUE",
+      "tension_set": "SM4_KV1000_FM01652_NaciagZadany_VALUE",
+      "lf_real": "SM4_KV1000_DM01504_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM4_KV1000_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM4_KV1000_DM00500_Alarm1_VALUE",
+      "alarm2": "SM4_KV1000_DM00501_Alarm2_VALUE",
+      "al_join": "SM4_KV1000_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM5": {
+    "table_a": "SM5_A",
+    "table_b": "SM5_B",
+    "aliases_a": {
+      "roll_id": "SM5_KV1000_DM01001_NrRolki_VALUE",
+      "timestamp": "SM5_KV1000_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM5_KV1000_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM5_KV1000_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM5_KV1000_FM00102_NaciagPomiar_VALUE",
+      "tension_set": "SM5_KV1000_FM01652_NaciagZadany_VALUE",
+      "lf_real": "SM5_KV1000_DM01504_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM5_KV1000_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM5_KV1000_DM00500_Alarm1_VALUE",
+      "alarm2": "SM5_KV1000_DM00501_Alarm2_VALUE",
+      "al_join": "SM5_KV1000_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM6": {
+    "table_a": "SM6_A",
+    "table_b": "SM6_B",
+    "aliases_a": {
+      "roll_id": "SM6_KV3000_DM01001_NrRolki_VALUE",
+      "timestamp": "SM6_KV3000_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM6_KV3000_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM6_KV3000_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM6_KV3000_FM00102_NaciagPomiar_VALUE",
+      "tension_set": "SM6_KV3000_FM01652_NaciagZadany_VALUE",
+      "lf_real": "SM6_KV3000_DM01504_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM6_KV3000_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM6_KV3000_DM00500_Alarm1_VALUE",
+      "alarm2": "SM6_KV3000_DM00499_Alarm2_VALUE",
+      "al_join": "SM6_KV3000_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM8": {
+    "table_a": "SM8_A",
+    "table_b": "SM8_B",
+    "aliases_a": {
+      "roll_id": "SM8_KV7500_DM01001_NrRolki_VALUE",
+      "timestamp": "SM8_KV7500_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM8_KV7500_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM8_KV7500_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM8_KV7500_DM06560_NaciagPomiar_VALUE",
+      "tension_set": "SM8_KV7500_DM06211_NaciagZadany_VALUE",
+      "lf_real": "SM8_KV7500_EM05094_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM8_KV7500_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM8_KV7500_MR001000_AlarmID00_VALUE",
+      "alarm2": "SM8_KV7500_MR001100_AlarmID01_VALUE",
+      "al_join": "SM8_KV7500_DM01107_TasmaAL_VALUE"
+    }
+  },
+  "SM9": {
+    "table_a": "SM9_A",
+    "table_b": "SM9_B",
+    "aliases_a": {
+      "roll_id": "SM9_KV7500_DM01001_NrRolki_VALUE",
+      "timestamp": "SM9_KV7500_DM01102_Dlugosc_TIMESTAMP",
+      "length_real": "SM9_KV7500_DM01102_Dlugosc_VALUE",
+      "speed_real": "SM9_KV7500_DM02470_PredkoscPomiar_VALUE",
+      "tension_real": "SM9_KV7500_DM06560_NaciagPomiar_VALUE",
+      "tension_set": "SM9_KV7500_DM06211_NaciagZadany_VALUE",
+      "lf_real": "SM9_KV7500_EM05094_LFPomiar_VALUE"
+    },
+    "aliases_b": {
+      "operator_no": "SM9_KV7500_DM00502_NrOperatora_VALUE",
+      "alarm1": "SM9_KV7500_MR001000_AlarmID00_VALUE",
+      "alarm2": "SM9_KV7500_MR001100_AlarmID01_VALUE",
+      "al_join": "SM9_KV7500_DM01107_TasmaAL_VALUE"
+    }
+  }
+}

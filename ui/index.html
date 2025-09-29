@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operator Panel</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #2c3e50; color: #ecf0f1; margin: 0; padding: 0; }
+        .hidden { display: none; }
+        #machine-selection-view { text-align: center; padding-top: 50px; }
+        h1 { font-size: 2.5em; color: #3498db; }
+        .machine-selection { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 20px; }
+        .machine-button { font-size: 2em; padding: 30px 50px; cursor: pointer; border: 2px solid #3498db; background-color: #34495e; color: #ecf0f1; border-radius: 10px; transition: background-color 0.3s, transform 0.1s; }
+        .machine-button:hover { background-color: #4e6a85; }
+        .machine-button:active { transform: scale(0.95); }
+
+        #main-view, #settings-view { padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px solid #3498db;}
+        .header-buttons { display: flex; gap: 10px; }
+        .header-button { font-size: 1.2em; padding: 10px 20px; cursor: pointer; color: white; border: none; border-radius: 5px; }
+        .back-button { background-color: #e74c3c; }
+        .settings-button { background-color: #7f8c8d; }
+
+        .tab-buttons { display: flex; gap: 5px; border-bottom: 1px solid #7f8c8d; margin-top: 20px;}
+        .tab-button { padding: 15px 25px; cursor: pointer; background-color: #34495e; border: none; color: white; font-size: 1.1em; border-top-left-radius: 8px; border-top-right-radius: 8px;}
+        .tab-button.active { background-color: #3498db; }
+        .tab-content { padding: 20px; background-color: #34495e; border-radius: 0 0 8px 8px; }
+
+        .action-buttons { display: flex; flex-direction: column; gap: 15px; max-width: 400px; margin: auto; }
+        .action-button { font-size: 1.3em; padding: 20px; border-radius: 8px; border: none; cursor: pointer; color: white; transition: background-color 0.3s; }
+        .report-button { background-color: #27ae60; }
+        .report-button:hover { background-color: #2ecc71; }
+        .print-button { background-color: #2980b9; }
+        .print-button:hover { background-color: #3498db; }
+
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .kpi-card { background: #2c3e50; padding: 15px; border-radius: 5px; text-align: center; }
+        .kpi-title { font-size: 1em; color: #95a5a6; }
+        .kpi-value { font-size: 1.8em; font-weight: bold; color: #ecf0f1; }
+        #alarm-list { list-style-type: none; padding: 0; }
+        #alarm-list li { background-color: #c0392b; padding: 10px; border-radius: 5px; margin-bottom: 5px; }
+
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.7); display: flex; justify-content: center; align-items: center; z-index: 1000;}
+        .modal-content { background: #34495e; padding: 40px; border-radius: 10px; text-align: center; }
+        .modal-content h2 { margin-top: 0; }
+        .modal-content input { font-size: 1.5em; padding: 10px; margin-bottom: 20px; text-align: center; border-radius: 5px; border: 1px solid #7f8c8d;}
+        .modal-content button { font-size: 1.2em; padding: 10px 20px; margin: 0 10px; border-radius: 5px; border: none; cursor: pointer;}
+    </style>
+    <script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+</head>
+<body>
+
+    <div id="machine-selection-view">
+        <h1 data-i18n="machine_selection">Select Machine</h1>
+        <div class="machine-selection" id="machine-buttons"></div>
+    </div>
+
+    <div id="main-view" class="hidden">
+        <div class="header">
+            <h1 id="main-header">Machine Data</h1>
+            <div class="header-buttons">
+                <button class="header-button settings-button" onclick="promptForPin()">Settings</button>
+                <button class="header-button back-button" onclick="showMachineSelection()">Back</button>
+            </div>
+        </div>
+        <div class="tab-buttons">
+            <button class="tab-button active" onclick="openTab(event, 'data-controls')">Data/Controls</button>
+            <button class="tab-button" onclick="openTab(event, 'preview-alarms')">Preview/Alarms</button>
+            <button class="tab-button" onclick="openTab(event, 'report-label')">Report/Label</button>
+        </div>
+        <div id="data-controls" class="tab-content"><div id="kpi-container" class="kpi-grid"></div></div>
+        <div id="preview-alarms" class="tab-content" style="display:none;"><ul id="alarm-list"></ul></div>
+        <div id="report-label" class="tab-content" style="display:none;">
+            <h2>Actions</h2>
+            <div class="action-buttons">
+                <button class="action-button report-button" onclick="window.backend.generate_report()">Generate & Upload Report</button>
+                <button class="action-button print-button" onclick="window.backend.print_label()">Print Label</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-view" class="hidden">
+        <div class="header">
+            <h1>Settings</h1>
+            <button class="header-button back-button" onclick="showMainView()">Back to Data</button>
+        </div>
+        <div class="tab-content" style="background-color: #34495e; border-radius: 8px; margin-top: 20px;">
+            <h2>Application Settings</h2>
+            <p>Here you can change printer profiles, language, etc.</p>
+        </div>
+    </div>
+
+    <div id="pin-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 data-i18n="pin_prompt">Enter PIN</h2>
+            <input type="password" id="pin-input" pattern="[0-9]*" inputmode="numeric">
+            <div>
+                <button onclick="submitPin()">Enter</button>
+                <button onclick="document.getElementById('pin-modal').classList.add('hidden')">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => new QWebChannel(qt.webChannelTransport, ch => window.backend = ch.objects.backend));
+
+        function populateMachineButtons(names) {
+            const cont = document.getElementById('machine-buttons');
+            cont.innerHTML = '';
+            names.forEach(n => {
+                const btn = document.createElement('button');
+                btn.className = 'machine-button';
+                btn.textContent = n;
+                btn.onclick = () => window.backend.machine_selected(n);
+                cont.appendChild(btn);
+            });
+        }
+
+        function displayData(data) {
+            showView('main-view');
+            document.getElementById('main-header').textContent = `Machine: ${data.machine_name} | Roll: ${data.order_info.roll_db}`;
+
+            const kpiCont = document.getElementById('kpi-container');
+            kpiCont.innerHTML = '';
+            if (data.kpis) {
+                Object.entries(data.kpis).forEach(([key, value]) => {
+                    kpiCont.innerHTML += `<div class="kpi-card"><div class="kpi-title">${key.replace(/_/g, ' ').toUpperCase()}</div><div class="kpi-value">${typeof value === 'number' ? value.toFixed(2) : value}</div></div>`;
+                });
+            }
+
+            const alarmList = document.getElementById('alarm-list');
+            alarmList.innerHTML = data.alarms && data.alarms.length > 0
+                ? data.alarms.map(a => `<li>${a}</li>`).join('')
+                : `<li style="background-color: #27ae60;">No active alarms.</li>`;
+
+            openTab({currentTarget: document.querySelector('.tab-button')}, 'data-controls');
+        }
+
+        function showError(msg) { alert(msg); }
+        function showView(viewId) {
+            ['machine-selection-view', 'main-view', 'settings-view'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== viewId);
+            });
+        }
+        const showMachineSelection = () => showView('machine-selection-view');
+        const showMainView = () => showView('main-view');
+
+        function openTab(evt, name) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = "none");
+            document.querySelectorAll('.tab-button').forEach(b => b.classList.remove('active'));
+            document.getElementById(name).style.display = "block";
+            evt.currentTarget.classList.add('active');
+        }
+
+        function promptForPin() {
+            const pinInput = document.getElementById('pin-input');
+            pinInput.value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            pinInput.focus();
+        }
+
+        function submitPin() {
+            if (window.backend) window.backend.check_pin(document.getElementById('pin-input').value);
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function showSettings() { showView('settings-view'); }
+    </script>
+</body>
+</html>

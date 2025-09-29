@@ -1,0 +1,17 @@
+{
+  "site_url": "https://your-tenant.sharepoint.com/sites/YourSite",
+  "client_id": "YOUR_CLIENT_ID",
+  "client_secret": "YOUR_CLIENT_SECRET",
+  "lists": {
+    "specs": "Specifications",
+    "orders": "ProductionOrders",
+    "report_metadata": "RollReports"
+  },
+  "libraries": {
+    "report_uploads": "RollReportDocuments"
+  },
+  "excel_file": {
+    "library": "Shared Documents",
+    "file_name": "tolerances.xlsx"
+  }
+}

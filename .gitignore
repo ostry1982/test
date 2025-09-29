@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.env
+
+# IDEs and editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated files and logs
+reports/
+*.log
+rolls_log.csv
+
+# Dependencies
+.venv/
+venv/
+env/
+node_modules/

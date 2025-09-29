@@ -1,0 +1,12 @@
+{
+  "app_title": "Panel Operatora",
+  "machine_selection": "Wybierz Maszynę",
+  "data_tab": "Dane/Kontrole",
+  "preview_tab": "Podgląd/Alarmy",
+  "report_tab": "Raport/Etykieta",
+  "source_rolls_tab": "Rolki źródłowe/finalne",
+  "get_data_button": "Pobierz Dane",
+  "print_save_button": "Drukuj + Zapisz",
+  "settings_button": "Ustawienia",
+  "pin_prompt": "Wprowadź PIN"
+}
